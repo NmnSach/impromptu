@@ -1,101 +1,66 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="space-y-12 pb-16">
+      <section className="grid gap-8 rounded-[2rem] border border-white/60 bg-[radial-gradient(circle_at_top_left,#fff7ed,transparent_42%),linear-gradient(135deg,#ffffff_0%,#f7f0e8_100%)] p-8 shadow-[0_20px_80px_rgba(120,99,69,0.08)] md:grid-cols-[1.2fr_0.8fr] md:p-12">
+        <div className="space-y-6">
+          <p className="inline-flex rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">
+            Share the exact prompt
+          </p>
+          <div className="space-y-4">
+            <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-stone-950 sm:text-5xl">
+              Turn every AI post into a reusable prompt people can save, unlock, and launch.
+            </h1>
+            <p className="max-w-xl text-lg leading-8 text-stone-600">
+              PromptLibrary gives creators a clean share page for their prompts and gives fans a personal prompt board they can actually use.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link
+              className="inline-flex items-center justify-center rounded-full bg-stone-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-stone-700"
+              href="/signup"
+            >
+              Start building your prompt library
+            </Link>
+            <Link
+              className="inline-flex items-center justify-center rounded-full border border-stone-300 px-6 py-3 text-sm font-semibold text-stone-800 transition hover:border-stone-900"
+              href="/login"
+            >
+              Log in
+            </Link>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <div className="grid gap-4">
+          <div className="rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-sm">
+            <p className="text-sm font-medium text-stone-500">Creator flow</p>
+            <p className="mt-2 text-lg font-semibold text-stone-900">Write once, share anywhere.</p>
+            <p className="mt-2 text-sm leading-6 text-stone-600">
+              Save your prompt, set a price if you want, and hand out one clean link in your bio, stories, or captions.
+            </p>
+          </div>
+          <div className="rounded-[1.75rem] border border-stone-200 bg-stone-900 p-5 text-stone-50 shadow-sm">
+            <p className="text-sm font-medium text-stone-300">Collector flow</p>
+            <p className="mt-2 text-lg font-semibold">Copy. Open tool. Paste. Go.</p>
+            <p className="mt-2 text-sm leading-6 text-stone-300">
+              No brittle browser hacks. PromptLibrary copies the prompt, opens the right AI tool, and keeps the prompt in your library for later.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="grid gap-4 md:grid-cols-3">
+        {[
+          ["1", "Creators publish a prompt and get a share link instantly."],
+          ["2", "Visitors save the prompt to collections inside their own account."],
+          ["3", "Paid prompts unlock with Stripe Checkout and stay available forever."],
+        ].map(([step, copy]) => (
+          <div key={step} className="rounded-[1.5rem] border border-stone-200 bg-white/90 p-6 shadow-sm">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-stone-400">Step {step}</p>
+            <p className="mt-3 text-base leading-7 text-stone-700">{copy}</p>
+          </div>
+        ))}
+      </section>
     </div>
   );
 }
