@@ -39,14 +39,14 @@ export function CopyOpenButton({
   return (
     <div className="space-y-2">
       <button
-        className="w-full rounded-full bg-stone-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-stone-700 disabled:opacity-60"
+        className="ink-button ink-button-inverse w-full justify-center"
         disabled={pending}
         onClick={handleClick}
         type="button"
       >
         {pending ? "Opening..." : `Copy & Open in ${toolLabel}`}
       </button>
-      {message ? <p className="text-sm text-stone-600">{message}</p> : null}
+      {message ? <p className="text-sm leading-6 text-stone-600">{message}</p> : null}
     </div>
   );
 }

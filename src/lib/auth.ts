@@ -1,6 +1,7 @@
 import { User } from "@supabase/supabase-js";
 
 import { createAdminClient } from "@/lib/supabase/admin";
+import { Database } from "@/lib/types";
 
 function generateUsername(user: User) {
   const base =
@@ -12,22 +13,35 @@ function generateUsername(user: User) {
   return `${String(base).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 16) || "creator"}-${user.id.slice(0, 6)}`;
 }
 
-export async function ensureUserProfile(user: User) {
+export async function ensureUserProfile(
+  user: User,
+  options?: {
+    isCreator?: boolean;
+  },
+) {
   const admin = createAdminClient();
 
   const displayName =
     user.user_metadata?.full_name ||
     user.user_metadata?.name ||
     user.email?.split("@")[0] ||
-    "Prompt creator";
+    "impromptu creator";
+
+  const { data: existingUser } = await admin
+    .from("users")
+    .select("is_creator")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  const profile: Database["public"]["Tables"]["users"]["Insert"] = {
+    id: user.id,
+    username: generateUsername(user),
+    display_name: displayName,
+    is_creator: options?.isCreator ?? existingUser?.is_creator ?? false,
+  };
 
   const { error: userError } = await admin.from("users").upsert(
-    {
-      id: user.id,
-      username: generateUsername(user),
-      display_name: displayName,
-      is_creator: true,
-    },
+    profile,
     { onConflict: "id" },
   );
 

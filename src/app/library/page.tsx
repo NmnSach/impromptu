@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { CreateCollectionForm } from "@/components/create-collection-form";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getCurrentUser } from "@/lib/prompt-service";
+import { titleCase } from "@/lib/utils";
 import { Database } from "@/lib/types";
 
 interface LibraryPageProps {
@@ -56,62 +57,97 @@ export default async function LibraryPage({ searchParams }: LibraryPageProps) {
   });
 
   return (
-    <div className="space-y-8">
-      <div className="rounded-[2rem] border border-stone-200 bg-white p-6 shadow-sm">
-        <h1 className="text-3xl font-semibold tracking-tight text-stone-950">Your library</h1>
-        <p className="mt-2 text-stone-600">
-          Saved prompts stay organized by collection, tool, and content type so you can get back to work quickly.
-        </p>
-        <CreateCollectionForm />
-        <div className="mt-5 flex flex-wrap gap-2">
-          <Link
-            className="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-800 transition hover:border-stone-900"
-            href="/library"
-          >
-            All
+    <div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
+      <aside className="ink-panel-soft h-fit overflow-hidden lg:sticky lg:top-24">
+        <div className="border-b-2 border-black px-5 py-6">
+          <p className="font-display text-4xl font-black uppercase leading-none">Library</p>
+          <p className="mt-2 font-mono text-xs uppercase tracking-wide text-stone-600">V.01 Archive</p>
+        </div>
+        <div className="space-y-3 border-b-2 border-black p-5">
+          <Link className={`ink-tag ${!searchParams.collection ? "bg-black text-white" : ""}`} href="/library">
+            All prompts
           </Link>
-          {typedCollections.map((collection: Database["public"]["Tables"]["collections"]["Row"]) => (
+          {typedCollections.map((collection) => (
             <Link
               key={collection.id}
-              className="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-800 transition hover:border-stone-900"
+              className={`block border-2 border-black px-4 py-3 font-mono text-xs font-bold uppercase tracking-wide ${
+                searchParams.collection === collection.id ? "bg-black text-white" : "bg-[var(--surface)]"
+              }`}
               href={`/library?collection=${collection.id}`}
             >
               {collection.name}
             </Link>
           ))}
         </div>
-      </div>
+        <div className="p-5">
+          <CreateCollectionForm />
+        </div>
+      </aside>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="space-y-6">
+        <section className="space-y-4">
+          <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
+            <div>
+              <h1 className="font-display text-5xl font-black uppercase leading-[0.9] tracking-tight sm:text-7xl">
+                All_Archives
+              </h1>
+              <p className="mt-4 max-w-2xl text-lg leading-8 text-stone-700">
+                Saved prompts stay organized by collection, tool, and content type so your working archive stays fast
+                to scan on phone, tablet, and desktop.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <span className="ink-tag bg-black text-white">Sort by newest</span>
+              <span className="ink-tag">Grid on</span>
+            </div>
+          </div>
+        </section>
+
         {filtered.length ? (
-          filtered.map((entry) => {
-            const prompt = Array.isArray(entry.prompts) ? entry.prompts[0] : entry.prompts;
-            if (!prompt) return null;
+          <section className="grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
+            {filtered.map((entry, index) => {
+              const prompt = Array.isArray(entry.prompts) ? entry.prompts[0] : entry.prompts;
+              if (!prompt) return null;
 
-            return (
-              <Link
-                key={entry.id}
-                className="rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-                href={`/p/${prompt.slug}`}
-              >
-                <div className="flex flex-wrap gap-2">
-                  <span className="rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">
-                    {prompt.tool}
-                  </span>
-                  <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">
-                    {prompt.content_type}
-                  </span>
-                </div>
-                <h2 className="mt-4 text-xl font-semibold text-stone-950">{prompt.title}</h2>
-                <p className="mt-3 line-clamp-3 text-sm leading-6 text-stone-600">
-                  {prompt.description || "No description provided."}
-                </p>
-              </Link>
-            );
-          })
+              const accent =
+                prompt.content_type === "image"
+                  ? "bg-[var(--accent-lime)]"
+                  : prompt.content_type === "text"
+                    ? "bg-[var(--accent-peach)]"
+                    : "bg-[var(--accent-blue)] text-white";
+
+              return (
+                <Link key={entry.id} className="ink-panel overflow-hidden transition hover:-translate-y-1" href={`/p/${prompt.slug}`}>
+                  <div className={`min-h-40 border-b-2 border-black p-5 ${index % 3 === 1 ? "bg-[var(--surface-muted)]" : ""}`}>
+                    <div className="flex flex-wrap gap-2">
+                      <span className={`ink-tag ${accent}`}>{titleCase(prompt.content_type)}</span>
+                      <span className="ink-tag">{prompt.tool}</span>
+                    </div>
+                  </div>
+                  <div className="space-y-4 p-5">
+                    <h2 className="font-display text-4xl font-black uppercase leading-tight tracking-tight">
+                      {prompt.title}
+                    </h2>
+                    <p className="line-clamp-4 text-base leading-7 text-stone-700">
+                      {prompt.description || "No description provided."}
+                    </p>
+                    <div className="ink-rule flex items-center justify-between pt-4">
+                      <span className="font-mono text-xs uppercase tracking-wide text-stone-600">
+                        {prompt.tags.slice(0, 2).join(" / ") || "Saved archive"}
+                      </span>
+                      <span className="font-mono text-lg font-bold">-&gt;</span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </section>
         ) : (
-          <div className="rounded-[1.75rem] border border-dashed border-stone-300 bg-white/70 p-8 text-stone-600">
-            Your saved prompt board is empty. Open a public prompt page and save one to get started.
+          <div className="ink-panel p-8">
+            <p className="font-display text-3xl font-black uppercase">No saved prompts yet</p>
+            <p className="mt-3 max-w-xl text-base leading-7 text-stone-700">
+              Open a public prompt page and save one to start building your archive wall.
+            </p>
           </div>
         )}
       </div>

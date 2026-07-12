@@ -29,7 +29,7 @@ export function SavePromptButton({
   if (!isLoggedIn) {
     return (
       <Link
-        className="inline-flex rounded-full border border-stone-300 px-5 py-3 text-sm font-semibold text-stone-900 transition hover:border-stone-900"
+        className="ink-button w-full justify-center sm:w-auto"
         href={`/signup?next=/p/${promptSlug}`}
       >
         Sign up to save
@@ -40,19 +40,19 @@ export function SavePromptButton({
   return (
     <div className="space-y-3">
       <button
-        className="inline-flex rounded-full border border-stone-300 px-5 py-3 text-sm font-semibold text-stone-900 transition hover:border-stone-900"
+        className="ink-button w-full justify-center sm:w-auto"
         onClick={() => setOpen((value) => !value)}
         type="button"
       >
         Save to my library
       </button>
       {open ? (
-        <div className="max-w-sm rounded-3xl border border-stone-200 bg-white p-4 shadow-lg">
-          <label className="mb-2 block text-sm font-medium text-stone-700" htmlFor="collection">
+        <div className="ink-panel max-w-sm p-4">
+          <label className="mb-2 block font-mono text-xs font-bold uppercase tracking-wide text-stone-700" htmlFor="collection">
             Collection
           </label>
           <select
-            className="w-full rounded-2xl border border-stone-300 px-4 py-3 outline-none transition focus:border-stone-900"
+            className="ink-input"
             id="collection"
             onChange={(event) => setSelectedCollection(event.target.value)}
             value={selectedCollection}
@@ -63,20 +63,20 @@ export function SavePromptButton({
               </option>
             ))}
           </select>
-          <div className="mt-4 rounded-2xl border border-stone-200 bg-stone-50 p-3">
-            <label className="mb-2 block text-sm font-medium text-stone-700" htmlFor="new-collection">
+          <div className="ink-panel-soft mt-4 p-3">
+            <label className="mb-2 block font-mono text-xs font-bold uppercase tracking-wide text-stone-700" htmlFor="new-collection">
               New collection
             </label>
             <div className="flex flex-col gap-2 sm:flex-row">
               <input
-                className="min-w-0 flex-1 rounded-2xl border border-stone-300 px-4 py-2 text-sm outline-none transition focus:border-stone-900"
+                className="ink-input min-w-0 flex-1 py-2 text-sm"
                 id="new-collection"
                 onChange={(event) => setNewCollectionName(event.target.value)}
                 placeholder="Client work"
                 value={newCollectionName}
               />
               <button
-                className="rounded-full border border-stone-300 px-4 py-2 text-sm font-semibold text-stone-900 transition hover:border-stone-900 disabled:cursor-not-allowed disabled:opacity-60"
+                className="ink-button px-4 py-2"
                 disabled={creatingCollection || !newCollectionName.trim()}
                 onClick={() => {
                   startCreateCollectionTransition(async () => {
@@ -111,7 +111,7 @@ export function SavePromptButton({
           </div>
           <div className="mt-4 flex gap-3">
             <button
-              className="rounded-full bg-stone-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-stone-700 disabled:opacity-60"
+              className="ink-button ink-button-inverse"
               disabled={pending}
               onClick={() => {
                 startTransition(async () => {
@@ -135,7 +135,7 @@ export function SavePromptButton({
               {pending ? "Saving..." : "Save"}
             </button>
             <button
-              className="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition hover:border-stone-900 hover:text-stone-900"
+              className="ink-button"
               onClick={() => setOpen(false)}
               type="button"
             >

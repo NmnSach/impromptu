@@ -8,6 +8,7 @@ import { ActionState } from "@/lib/types";
 
 interface AuthFormProps {
   mode: "login" | "signup";
+  role?: "creator" | "user";
   action: (
     state: ActionState,
     formData: FormData,
@@ -16,17 +17,19 @@ interface AuthFormProps {
 
 const initialState: ActionState = {};
 
-export function AuthForm({ mode, action }: AuthFormProps) {
+export function AuthForm({ mode, role = "user", action }: AuthFormProps) {
   const [state, formAction] = useFormState(action, initialState);
+  const alternateHref = mode === "login" ? `/signup?role=${role}` : `/login?role=${role}`;
 
   return (
-    <form action={formAction} className="space-y-4 rounded-[2rem] border border-stone-200 bg-white/90 p-6 shadow-sm">
+    <form action={formAction} className="ink-panel space-y-4 p-6 sm:p-8">
+      <input name="role" type="hidden" value={role} />
       <div className="space-y-2">
-        <label className="text-sm font-medium text-stone-700" htmlFor="email">
+        <label className="font-mono text-xs font-bold uppercase tracking-wide text-stone-700" htmlFor="email">
           Email
         </label>
         <input
-          className="w-full rounded-2xl border border-stone-300 px-4 py-3 text-base text-stone-900 outline-none transition focus:border-stone-900"
+          className="ink-input text-base text-stone-900"
           id="email"
           name="email"
           type="email"
@@ -34,11 +37,11 @@ export function AuthForm({ mode, action }: AuthFormProps) {
         />
       </div>
       <div className="space-y-2">
-        <label className="text-sm font-medium text-stone-700" htmlFor="password">
+        <label className="font-mono text-xs font-bold uppercase tracking-wide text-stone-700" htmlFor="password">
           Password
         </label>
         <input
-          className="w-full rounded-2xl border border-stone-300 px-4 py-3 text-base text-stone-900 outline-none transition focus:border-stone-900"
+          className="ink-input text-base text-stone-900"
           id="password"
           name="password"
           type="password"
@@ -50,13 +53,13 @@ export function AuthForm({ mode, action }: AuthFormProps) {
       <SubmitButton
         idleLabel={mode === "login" ? "Log in" : "Create account"}
         pendingLabel={mode === "login" ? "Logging in..." : "Creating account..."}
-        className="w-full rounded-full bg-stone-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-stone-700 disabled:cursor-not-allowed disabled:opacity-60"
+        className="ink-button ink-button-inverse w-full justify-center"
       />
       <p className="text-sm text-stone-600">
         {mode === "login" ? "Need an account?" : "Already have an account?"}{" "}
         <Link
-          className="font-medium text-stone-900 underline decoration-stone-300 underline-offset-4"
-          href={mode === "login" ? "/signup" : "/login"}
+          className="font-semibold text-stone-900 underline underline-offset-4"
+          href={alternateHref}
         >
           {mode === "login" ? "Sign up" : "Log in"}
         </Link>

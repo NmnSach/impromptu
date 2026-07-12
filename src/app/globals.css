@@ -3,8 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --background: #fbf7f2;
-  --foreground: #1c1917;
+  --background: #f6f1e8;
+  --background-strong: #ece4d8;
+  --surface: #fffcf6;
+  --surface-muted: #efe8dd;
+  --foreground: #111111;
+  --muted: #57534e;
+  --line: #111111;
+  --accent-orange: #f55a00;
+  --accent-lime: #c4f146;
+  --accent-blue: #3d6df2;
+  --accent-peach: #ffd6c8;
 }
 
 * {
@@ -17,8 +26,13 @@ html {
 
 body {
   color: var(--foreground);
-  background: var(--background);
-  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(17, 17, 17, 0.05) 0 1px, transparent 1px),
+    radial-gradient(circle at 80% 30%, rgba(17, 17, 17, 0.04) 0 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.15));
+  background-size: 24px 24px, 28px 28px, 100% 100%;
+  font-family: var(--font-sans), "Segoe UI", sans-serif;
 }
 
 a {
@@ -26,8 +40,116 @@ a {
   text-decoration: none;
 }
 
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: #111111;
+  color: #fffdf8;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .font-display {
+    font-family: var(--font-sans), "Segoe UI", sans-serif;
+    letter-spacing: 0;
+  }
+
+  .font-label {
+    font-family: var(--font-mono), "SFMono-Regular", monospace;
+    letter-spacing: 0;
+  }
+}
+
+@layer components {
+  .ink-panel {
+    border: 2px solid var(--line);
+    background: var(--surface);
+    box-shadow: 6px 6px 0 0 var(--line);
+  }
+
+  .ink-panel-soft {
+    border: 2px solid var(--line);
+    background: var(--surface-muted);
+  }
+
+  .ink-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--line);
+    background: var(--surface);
+    color: var(--foreground);
+    padding: 0.875rem 1.25rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    transition:
+      transform 120ms ease,
+      box-shadow 120ms ease,
+      background-color 120ms ease,
+      color 120ms ease;
+    box-shadow: 4px 4px 0 0 var(--line);
+  }
+
+  .ink-button:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 6px 6px 0 0 var(--line);
+  }
+
+  .ink-button:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+
+  .ink-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+    box-shadow: 4px 4px 0 0 var(--line);
+  }
+
+  .ink-button-inverse {
+    background: var(--foreground);
+    color: #fffdf8;
+  }
+
+  .ink-input {
+    width: 100%;
+    border: 2px solid var(--line);
+    background: #fffdfa;
+    color: var(--foreground);
+    padding: 0.95rem 1rem;
+    outline: none;
+  }
+
+  .ink-input:focus {
+    background: #ffffff;
+  }
+
+  .ink-tag {
+    display: inline-flex;
+    align-items: center;
+    border: 2px solid var(--line);
+    padding: 0.35rem 0.6rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    background: var(--surface);
+  }
+
+  .ink-rule {
+    border-top: 2px solid var(--line);
   }
 }

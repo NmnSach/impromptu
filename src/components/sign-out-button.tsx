@@ -11,7 +11,7 @@ export function SignOutButton() {
 
   return (
     <button
-      className="rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 transition hover:border-stone-900 hover:text-stone-900 disabled:opacity-50"
+      className="ink-button px-4 py-3 text-xs disabled:opacity-50"
       onClick={() => {
         startTransition(async () => {
           const supabase = createClient();

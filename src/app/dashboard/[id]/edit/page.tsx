@@ -31,10 +31,13 @@ export default async function EditPromptPage({ params }: EditPromptPageProps) {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight text-stone-950">Edit prompt</h1>
-        <p className="text-stone-600">
+    <div className="mx-auto max-w-4xl space-y-6">
+      <div className="space-y-3">
+        <p className="ink-tag">Archive revision</p>
+        <h1 className="font-display text-5xl font-black uppercase leading-none tracking-tight sm:text-6xl">
+          Edit prompt
+        </h1>
+        <p className="max-w-2xl text-lg leading-8 text-stone-600">
           Update prompt copy, metadata, or pricing without changing the public share link.
         </p>
       </div>

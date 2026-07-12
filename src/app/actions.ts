@@ -14,12 +14,17 @@ function getString(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
 }
 
+function getRole(formData: FormData) {
+  return getString(formData, "role") === "creator";
+}
+
 export async function signupAction(
   _: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
   const email = getString(formData, "email");
   const password = getString(formData, "password");
+  const isCreator = getRole(formData);
   const supabase = createClient();
 
   const { data, error } = await supabase.auth.signUp({
@@ -35,10 +40,10 @@ export async function signupAction(
   }
 
   if (data.user) {
-    await ensureUserProfile(data.user);
+    await ensureUserProfile(data.user, { isCreator });
   }
 
-  redirect("/dashboard");
+  redirect("/home");
 }
 
 export async function loginAction(
@@ -62,7 +67,7 @@ export async function loginAction(
     await ensureUserProfile(data.user);
   }
 
-  redirect("/dashboard");
+  redirect("/home");
 }
 
 export async function createPromptAction(

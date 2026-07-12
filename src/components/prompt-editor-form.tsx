@@ -39,14 +39,14 @@ export function PromptEditorForm({
   const [isPaid, setIsPaid] = useState(Boolean(initialValues?.is_paid));
 
   return (
-    <form action={formAction} className="space-y-5 rounded-[2rem] border border-stone-200 bg-white p-6 shadow-sm">
+    <form action={formAction} className="ink-panel space-y-5 p-6 sm:p-8">
       {promptId ? <input name="prompt_id" type="hidden" value={promptId} /> : null}
       <div className="space-y-2">
-        <label className="text-sm font-medium text-stone-700" htmlFor="title">
+        <label className="font-mono text-xs font-bold uppercase tracking-wide text-stone-700" htmlFor="title">
           Title
         </label>
         <input
-          className="w-full rounded-2xl border border-stone-300 px-4 py-3 outline-none transition focus:border-stone-900"
+          className="ink-input"
           id="title"
           name="title"
           defaultValue={initialValues?.title ?? ""}
@@ -54,22 +54,22 @@ export function PromptEditorForm({
         />
       </div>
       <div className="space-y-2">
-        <label className="text-sm font-medium text-stone-700" htmlFor="description">
+        <label className="font-mono text-xs font-bold uppercase tracking-wide text-stone-700" htmlFor="description">
           Description
         </label>
         <textarea
-          className="min-h-24 w-full rounded-2xl border border-stone-300 px-4 py-3 outline-none transition focus:border-stone-900"
+          className="ink-input min-h-24"
           id="description"
           name="description"
           defaultValue={initialValues?.description ?? ""}
         />
       </div>
       <div className="space-y-2">
-        <label className="text-sm font-medium text-stone-700" htmlFor="body_text">
+        <label className="font-mono text-xs font-bold uppercase tracking-wide text-stone-700" htmlFor="body_text">
           Prompt
         </label>
         <textarea
-          className="min-h-48 w-full rounded-2xl border border-stone-300 px-4 py-3 outline-none transition focus:border-stone-900"
+          className="ink-input min-h-48"
           id="body_text"
           name="body_text"
           defaultValue={initialValues?.body_text ?? ""}
@@ -78,11 +78,11 @@ export function PromptEditorForm({
       </div>
       <div className="grid gap-5 md:grid-cols-2">
         <div className="space-y-2">
-          <label className="text-sm font-medium text-stone-700" htmlFor="tool">
+          <label className="font-mono text-xs font-bold uppercase tracking-wide text-stone-700" htmlFor="tool">
             Tool
           </label>
           <select
-            className="w-full rounded-2xl border border-stone-300 px-4 py-3 outline-none transition focus:border-stone-900"
+            className="ink-input"
             id="tool"
             name="tool"
             value={tool}
@@ -97,11 +97,11 @@ export function PromptEditorForm({
           </select>
         </div>
         <div className="space-y-2">
-          <label className="text-sm font-medium text-stone-700" htmlFor="content_type">
+          <label className="font-mono text-xs font-bold uppercase tracking-wide text-stone-700" htmlFor="content_type">
             Content type
           </label>
           <select
-            className="w-full rounded-2xl border border-stone-300 px-4 py-3 outline-none transition focus:border-stone-900"
+            className="ink-input"
             id="content_type"
             name="content_type"
             defaultValue={initialValues?.content_type ?? "text"}
@@ -117,11 +117,11 @@ export function PromptEditorForm({
       </div>
       {tool === "other" ? (
         <div className="space-y-2">
-          <label className="text-sm font-medium text-stone-700" htmlFor="tool_other_label">
+          <label className="font-mono text-xs font-bold uppercase tracking-wide text-stone-700" htmlFor="tool_other_label">
             Custom tool label
           </label>
           <input
-            className="w-full rounded-2xl border border-stone-300 px-4 py-3 outline-none transition focus:border-stone-900"
+            className="ink-input"
             id="tool_other_label"
             name="tool_other_label"
             defaultValue={initialValues?.tool_other_label ?? ""}
@@ -130,19 +130,19 @@ export function PromptEditorForm({
         </div>
       ) : null}
       <div className="space-y-2">
-        <label className="text-sm font-medium text-stone-700" htmlFor="tags">
+        <label className="font-mono text-xs font-bold uppercase tracking-wide text-stone-700" htmlFor="tags">
           Tags
         </label>
         <input
-          className="w-full rounded-2xl border border-stone-300 px-4 py-3 outline-none transition focus:border-stone-900"
+          className="ink-input"
           id="tags"
           name="tags"
           defaultValue={initialValues?.tags?.join(", ") ?? ""}
           placeholder="portrait, ad creative, reels"
         />
       </div>
-      <div className="rounded-2xl border border-stone-200 bg-stone-50 p-4">
-        <label className="flex items-center justify-between gap-4 text-sm font-medium text-stone-800">
+      <div className="ink-panel-soft p-4">
+        <label className="flex items-center justify-between gap-4 font-mono text-xs font-bold uppercase tracking-wide text-stone-800">
           <span>Paid prompt</span>
           <input
             checked={isPaid}
@@ -153,11 +153,11 @@ export function PromptEditorForm({
         </label>
         {isPaid ? (
           <div className="mt-4 space-y-2">
-            <label className="text-sm font-medium text-stone-700" htmlFor="price_cents">
+            <label className="font-mono text-xs font-bold uppercase tracking-wide text-stone-700" htmlFor="price_cents">
               Price in cents
             </label>
             <input
-              className="w-full rounded-2xl border border-stone-300 px-4 py-3 outline-none transition focus:border-stone-900"
+              className="ink-input"
               defaultValue={initialValues?.price_cents ?? 500}
               id="price_cents"
               min={50}
@@ -172,7 +172,7 @@ export function PromptEditorForm({
       <SubmitButton
         idleLabel={submitLabel}
         pendingLabel="Saving prompt..."
-        className="rounded-full bg-stone-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-stone-700 disabled:cursor-not-allowed disabled:opacity-60"
+        className="ink-button ink-button-inverse w-full justify-center sm:w-auto"
       />
     </form>
   );

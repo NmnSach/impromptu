@@ -37,22 +37,20 @@ export function CreateCollectionForm() {
   }
 
   return (
-    <form className="mt-5 flex flex-col gap-3 sm:flex-row" onSubmit={handleSubmit}>
+    <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
       <input
-        className="min-w-0 flex-1 rounded-2xl border border-stone-300 px-4 py-3 text-sm outline-none transition focus:border-stone-900"
+        className="ink-input min-w-0 flex-1 text-sm"
         name="name"
         onChange={(event) => setName(event.target.value)}
         placeholder="New collection name"
         value={name}
       />
-      <button
-        className="rounded-full bg-stone-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-stone-700 disabled:cursor-not-allowed disabled:opacity-60"
-        disabled={pending || !name.trim()}
-        type="submit"
-      >
-        {pending ? "Creating..." : "Create collection"}
-      </button>
-      {message ? <p className="self-center text-sm text-stone-600">{message}</p> : null}
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <button className="ink-button ink-button-inverse" disabled={pending || !name.trim()} type="submit">
+          {pending ? "Creating..." : "Create collection"}
+        </button>
+        {message ? <p className="self-center text-sm text-stone-600">{message}</p> : null}
+      </div>
     </form>
   );
 }

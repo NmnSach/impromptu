@@ -24,21 +24,15 @@ export default async function DashboardPage({
     .order("created_at", { ascending: false });
 
   const typedPrompts = (prompts ?? []) as Array<Database["public"]["Tables"]["prompts"]["Row"]>;
-  const promptIds = typedPrompts.map((prompt: Database["public"]["Tables"]["prompts"]["Row"]) => prompt.id);
+  const promptIds = typedPrompts.map((prompt) => prompt.id);
   const { data: events } = promptIds.length
-    ? await admin
-        .from("prompt_events")
-        .select("prompt_id, event_type")
-        .in("prompt_id", promptIds)
+    ? await admin.from("prompt_events").select("prompt_id, event_type").in("prompt_id", promptIds)
     : { data: [] };
   const { data: purchases } = promptIds.length
     ? await admin.from("purchases").select("prompt_id").in("prompt_id", promptIds)
     : { data: [] };
 
-  const counts = new Map<
-    string,
-    { views: number; saves: number; uses: number; purchases: number }
-  >();
+  const counts = new Map<string, { views: number; saves: number; uses: number; purchases: number }>();
 
   for (const promptId of promptIds) {
     counts.set(promptId, { views: 0, saves: 0, uses: 0, purchases: 0 });
@@ -54,81 +48,150 @@ export default async function DashboardPage({
 
   for (const purchase of (purchases ?? []) as Array<Database["public"]["Tables"]["purchases"]["Row"]>) {
     const stats = counts.get(purchase.prompt_id);
-    if (stats) {
-      stats.purchases += 1;
-    }
+    if (stats) stats.purchases += 1;
   }
 
-  return (
-    <div className="space-y-8">
-      <div className="flex flex-col gap-4 rounded-[2rem] border border-stone-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-stone-950">Your prompts</h1>
-          <p className="mt-2 text-stone-600">
-            Manage your share links, pricing, and early engagement signals from one place.
-          </p>
-        </div>
-        <Link
-          className="inline-flex items-center justify-center rounded-full bg-stone-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-stone-700"
-          href="/dashboard/new"
-        >
-          New prompt
-        </Link>
-      </div>
+  const totals = typedPrompts.reduce(
+    (accumulator, prompt) => {
+      const stats = counts.get(prompt.id) ?? { views: 0, saves: 0, uses: 0, purchases: 0 };
+      accumulator.views += stats.views;
+      accumulator.saves += stats.saves;
+      accumulator.uses += stats.uses;
+      accumulator.purchases += stats.purchases;
+      return accumulator;
+    },
+    { views: 0, saves: 0, uses: 0, purchases: 0 },
+  );
 
-      {searchParams.created ? (
-        <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
-          Prompt created. Share link:{" "}
-          <Link className="font-semibold underline underline-offset-4" href={`/p/${searchParams.created}`}>
-            /p/{searchParams.created}
+  return (
+    <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
+      <aside className="ink-panel-soft hidden h-fit overflow-hidden lg:block lg:sticky lg:top-24">
+        <div className="border-b-2 border-black px-5 py-6">
+          <p className="font-display text-4xl font-black uppercase leading-none">Library</p>
+          <p className="mt-2 font-mono text-xs uppercase tracking-wide text-stone-600">V.01 Archive</p>
+        </div>
+        <div className="divide-y-2 divide-black">
+          {["All prompts", "Staff picks", "Visual arts", "Copywriting", "My collections"].map((item, index) => (
+            <div key={item} className={`px-5 py-4 font-mono text-sm font-bold uppercase tracking-wide ${index === 0 ? "bg-black text-white" : ""}`}>
+              {item}
+            </div>
+          ))}
+        </div>
+        <div className="p-5">
+          <Link className="ink-button ink-button-inverse w-full justify-center" href="/dashboard/new">
+            New prompt
           </Link>
         </div>
-      ) : null}
+      </aside>
 
-      <div className="grid gap-4">
-        {typedPrompts.length ? (
-          typedPrompts.map((prompt: Database["public"]["Tables"]["prompts"]["Row"]) => {
-            const stats = counts.get(prompt.id) ?? {
-              views: 0,
-              saves: 0,
-              uses: 0,
-              purchases: 0,
-            };
-
-            return (
-              <div key={prompt.id} className="rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-sm">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-xl font-semibold text-stone-950">{prompt.title}</h2>
-                      <span className="rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">
-                        {prompt.tool}
-                      </span>
-                    </div>
-                    <p className="text-sm text-stone-600">/p/{prompt.slug}</p>
-                  </div>
-                  <Link
-                    className="inline-flex rounded-full border border-stone-300 px-4 py-2 text-sm font-semibold text-stone-900 transition hover:border-stone-900"
-                    href={`/dashboard/${prompt.id}/edit`}
-                  >
-                    Edit prompt
-                  </Link>
-                </div>
-                <div className="mt-5 grid gap-3 text-sm text-stone-600 sm:grid-cols-4">
-                  <div className="rounded-2xl bg-stone-50 px-4 py-3">Views: {stats.views}</div>
-                  <div className="rounded-2xl bg-stone-50 px-4 py-3">Saves: {stats.saves}</div>
-                  <div className="rounded-2xl bg-stone-50 px-4 py-3">Use clicks: {stats.uses}</div>
-                  <div className="rounded-2xl bg-stone-50 px-4 py-3">Purchases: {stats.purchases}</div>
-                </div>
-              </div>
-            );
-          })
-        ) : (
-          <div className="rounded-[1.75rem] border border-dashed border-stone-300 bg-white/70 p-8 text-stone-600">
-            No prompts yet. Create your first prompt and you’ll get a public share link immediately.
+      <div className="space-y-6">
+        <section className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
+          <div>
+            <h1 className="font-display text-5xl font-black uppercase leading-[0.9] tracking-tight sm:text-7xl">
+              Creator Hub
+            </h1>
+            <p className="mt-4 max-w-2xl text-lg leading-8 text-stone-700">
+              Welcome back. Review archive health, engagement, and prompt inventory from one responsive dashboard.
+            </p>
           </div>
-        )}
+          <div className="ink-panel-soft px-5 py-4">
+            <p className="font-mono text-xs uppercase tracking-wide text-stone-600">Status</p>
+            <p className="mt-2 font-mono text-sm font-bold uppercase">Synchronized</p>
+          </div>
+        </section>
+
+        {searchParams.created ? (
+          <div className="ink-panel bg-[var(--accent-peach)] p-4">
+            <p className="font-mono text-xs uppercase tracking-wide">Prompt created</p>
+            <Link className="mt-2 block font-display text-2xl font-black uppercase underline" href={`/p/${searchParams.created}`}>
+              /p/{searchParams.created}
+            </Link>
+          </div>
+        ) : null}
+
+        <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <MetricCard label="Total impressions" value={totals.views} accent="bg-white" />
+          <MetricCard label="Collections" value={totals.saves} accent="bg-[var(--accent-peach)]" />
+          <MetricCard label="Prompt launches" value={totals.uses} accent="bg-white" />
+          <MetricCard label="Purchases" value={totals.purchases} accent="bg-white" />
+        </section>
+
+        <section className="space-y-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h2 className="font-display text-3xl font-black uppercase tracking-tight">Active logics &amp; archives</h2>
+            <Link className="ink-button ink-button-inverse" href="/dashboard/new">
+              Initialize logic
+            </Link>
+          </div>
+
+          {typedPrompts.length ? (
+            <div className="overflow-hidden border-2 border-black bg-[var(--surface)]">
+              {typedPrompts.map((prompt) => {
+                const stats = counts.get(prompt.id) ?? { views: 0, saves: 0, uses: 0, purchases: 0 };
+
+                return (
+                  <div
+                    key={prompt.id}
+                    className="grid gap-4 border-b-2 border-black px-4 py-5 last:border-b-0 md:grid-cols-[140px_minmax(0,1fr)_auto]"
+                  >
+                    <div className="font-mono text-xs uppercase tracking-wide text-stone-600">
+                      <p>Arch_ID</p>
+                      <p className="mt-2 text-sm font-bold text-stone-900">#{prompt.slug}</p>
+                    </div>
+                    <div>
+                      <h3 className="font-display text-3xl font-black uppercase leading-tight tracking-tight">
+                        {prompt.title}
+                      </h3>
+                      <p className="mt-2 max-w-2xl text-base leading-7 text-stone-700">
+                        {prompt.description || "No description added yet."}
+                      </p>
+                    </div>
+                    <div className="flex flex-col gap-3 md:items-end">
+                      <div className="flex flex-wrap gap-2">
+                        <span className="ink-tag">{prompt.content_type}</span>
+                        <span className="ink-tag bg-[var(--accent-peach)]">{prompt.tool}</span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 font-mono text-xs uppercase tracking-wide text-stone-600">
+                        <span>Views {stats.views}</span>
+                        <span>Saves {stats.saves}</span>
+                        <span>Launch {stats.uses}</span>
+                        <span>Paid {stats.purchases}</span>
+                      </div>
+                      <Link className="ink-button" href={`/dashboard/${prompt.id}/edit`}>
+                        Edit prompt
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="ink-panel p-8">
+              <p className="font-display text-3xl font-black uppercase">No prompts yet</p>
+              <p className="mt-3 max-w-xl text-base leading-7 text-stone-700">
+                Create your first prompt and the archive will generate a public share page immediately.
+              </p>
+            </div>
+          )}
+        </section>
       </div>
+    </div>
+  );
+}
+
+function MetricCard({
+  label,
+  value,
+  accent,
+}: {
+  label: string;
+  value: number;
+  accent: string;
+}) {
+  return (
+    <div className={`ink-panel p-5 ${accent}`}>
+      <p className="font-mono text-xs font-bold uppercase tracking-wide text-stone-600">{label}</p>
+      <p className="mt-5 font-display text-5xl font-black uppercase leading-none tracking-tight">{value}</p>
     </div>
   );
 }
